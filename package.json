@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/scoringEngine.test.js"
+    "test": "node tests/scoringEngine.test.js && node tests/apiService.test.js && node tests/integration.test.js && node tests/smoke.test.js && node tests/performance.test.js && node tests/security.test.js"
   }
 }

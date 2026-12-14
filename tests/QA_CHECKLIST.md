@@ -36,3 +36,11 @@
 - [ ] API con fallback desactivado: el error se reporta explícitamente.
 - [ ] Validar status no exitoso, timeout, CORS y payload inválido con un backend de pruebas.
 - [ ] Publicar en preview de Netlify y confirmar que módulos, CSS y assets cargan por HTTPS.
+
+## Smoke, seguridad y rendimiento
+
+- [ ] `npm test` pasa incluyendo integración entre motor/servicio y smoke HTTP local.
+- [ ] En Netlify Preview, comprobar manualmente HTTPS, recursos cargados y cabeceras de seguridad.
+- [ ] Medir LCP, INP y CLS en móvil/escritorio; anotar navegador, viewport y commit.
+- [ ] Carga, estrés, caos o pruebas de penetración: ejecutar únicamente en staging propio con autorización, límites y condición de aborto documentados.
+- [ ] No registrar secretos, datos personales ni hallazgos sensibles en logs o evidencias compartidas.

@@ -55,9 +55,64 @@ test("asigna el límite de nivel al rango correcto", () => {
   equal(result.level.id, "emergente");
 });
 
-test("rechaza respuestas ausentes, fuera de escala y arquetipos desconocidos", () => {
+test("asigna correctamente ambos límites de cada nivel", () => {
+  const questions = Array.from({ length: 20 }, (_, index) => ({
+    id: `boundary-${index}`,
+    archetype: "explorador"
+  }));
+  const cases = [
+    { score: 39, level: "latente" },
+    { score: 40, level: "emergente" },
+    { score: 69, level: "emergente" },
+    { score: 70, level: "dominante" }
+  ];
+
+  for (const { score, level } of cases) {
+    let remaining = score;
+    const answers = Object.fromEntries(questions.map(({ id }) => {
+      const value = Math.min(5, remaining);
+      remaining -= value;
+      return [id, value];
+    }));
+    const result = calculateResult(answers, questions);
+    equal(result.primary.score, score);
+    equal(result.level.id, level);
+  }
+});
+
+test("ordena puntajes y conserva un empate parcial estable", () => {
+  const questions = [
+    { id: "explorer-tie", archetype: "explorador" },
+    { id: "thinker-tie", archetype: "pensador" },
+    { id: "winner-lower", archetype: "triunfador" }
+  ];
+  const result = calculateResult({
+    "explorer-tie": 4,
+    "thinker-tie": 4,
+    "winner-lower": 2
+  }, questions);
+  equal(result.isTie, true);
+  equal(result.primaryArchetypes.join(","), "explorador,pensador");
+  equal(result.ranking[0].score, 80);
+  equal(result.ranking[1].score, 80);
+  equal(result.ranking[2].id, "triunfador");
+});
+
+test("valida la integridad de preguntas, arquetipos y escala del cuestionario", () => {
+  equal(QUESTIONS.length, 18);
+  equal(new Set(QUESTIONS.map(({ id }) => id)).size, QUESTIONS.length);
+  for (const { id } of ARCHETYPES) {
+    equal(QUESTIONS.filter((question) => question.archetype === id).length, 3);
+  }
+});
+
+test("rechaza respuestas ausentes, mal formadas o fuera de escala", () => {
   throws(() => calculateResult({}), /Falta una respuesta/);
+  throws(() => calculateResult(null), /objeto indexado/);
+  throws(() => calculateResult([]), /objeto indexado/);
   throws(() => calculateResult({ ...allAnswers(0), q01: 6 }), /respuesta válida/);
+  throws(() => calculateResult({ ...allAnswers(0), q01: -1 }), /respuesta válida/);
+  throws(() => calculateResult({ ...allAnswers(0), q01: 1.5 }), /respuesta válida/);
   throws(() => calculateResult(allAnswers(0), [{ id: "bad", archetype: "desconocido" }]), /Arquetipo desconocido/);
 });
 
