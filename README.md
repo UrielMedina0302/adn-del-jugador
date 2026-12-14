@@ -22,7 +22,7 @@ Abre `http://localhost:8000`. También puedes publicar directamente la carpeta e
 - `js/services/apiService.js`: adaptador mock/API y punto de integración backend.
 - `js/main.js`: ciclo de pantallas, captura de respuestas y renderizado.
 - `tests/`: pruebas automáticas sin librerías y checklist de QA.
-- `docs/`: requisitos funcionales/no funcionales, arquitectura y contrato HTTP.
+- `docs/`: requisitos funcionales/no funcionales, arquitectura, contrato API y [flujo CI/CD](./docs/CI_CD.md).
 
 Consulta los README de cada carpeta para convenciones y flujos locales.
 
