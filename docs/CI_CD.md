@@ -26,15 +26,15 @@ Los PRs desde una rama distinta de `develop` hacia `main` fallan el job de CI pa
 
 ## Protección de ramas en GitHub
 
-El workflow comprueba el código, pero la exigencia de checks se configura por separado en **Settings → Branches** o **Rulesets**:
+Se configuraron reglas de protección para `develop` y `main` en **Settings → Branches**:
 
-- Crear una regla para `develop` y otra para `main`.
-- Requerir PR antes de actualizar la rama.
-- Requerir el check de estado **`validate`** antes de permitir merge.
-- Bloquear force-push y borrado de ambas ramas.
-- Para `main`, requerir aprobación de otra persona si hay colaboradores disponibles.
+- Requerir PR y el check **`validate`** antes de fusionar.
+- No permitir bypass, incluso para administradores.
+- No permitir force-push ni borrado de las ramas protegidas.
+- No se exige aprobación adicional, para que el flujo funcione con una sola persona mantenedora.
+- El workflow exige además que los PRs hacia `main` provengan de `develop`.
 
-Sin estas reglas, el workflow reportará fallos, pero GitHub puede permitir un merge manual de todos modos.
+Las reglas de protección viven en la configuración del repositorio GitHub y no en el árbol Git. Si se recrea el repositorio, deben volver a configurarse. La rama debe tener un PR/check de GitHub Actions ejecutado para que `validate` aparezca como check seleccionable.
 
 ## Límites
 
