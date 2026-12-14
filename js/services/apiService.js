@@ -14,8 +14,9 @@ function makeId() {
 
 function readStoredResults() {
   try {
-    if (!globalThis.localStorage) return [...mockResults];
-    const stored = globalThis.localStorage.getItem(STORAGE_KEY);
+    const storage = globalThis.window?.localStorage;
+    if (!storage) return [...mockResults];
+    const stored = storage.getItem(STORAGE_KEY);
     if (stored === null) return [...mockResults];
     const parsed = JSON.parse(stored);
     return Array.isArray(parsed) ? parsed : [...mockResults];
@@ -29,7 +30,7 @@ function storeResult(record) {
   mockResults.splice(0, mockResults.length, ...previousResults);
   mockResults.unshift(record);
   try {
-    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(mockResults));
+    globalThis.window?.localStorage?.setItem(STORAGE_KEY, JSON.stringify(mockResults));
   } catch (error) {
     console.warn("No se pudo persistir el resultado mock en este navegador.", error);
   }
@@ -102,6 +103,8 @@ export function saveResult(result) {
 }
 
 export function getRanking(limit = 10) {
-  const safeLimit = Math.max(1, Math.min(100, Math.trunc(Number(limit) || 10)));
+  const numericLimit = Number(limit);
+  const requestedLimit = Number.isFinite(numericLimit) ? Math.trunc(numericLimit) : 10;
+  const safeLimit = Math.max(1, Math.min(100, requestedLimit));
   return request(`/api/rankings?limit=${safeLimit}`, { method: "GET" });
 }
