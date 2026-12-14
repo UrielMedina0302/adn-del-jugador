@@ -22,7 +22,7 @@ Abre `http://localhost:8000`. También puedes publicar directamente la carpeta e
 - `js/services/apiService.js`: adaptador mock/API y punto de integración backend.
 - `js/main.js`: ciclo de pantallas, captura de respuestas y renderizado.
 - `tests/`: pruebas automáticas sin librerías y checklist de QA.
-- `docs/`: arquitectura y contrato HTTP para integración.
+- `docs/`: requisitos funcionales/no funcionales, arquitectura y contrato HTTP.
 
 Consulta los README de cada carpeta para convenciones y flujos locales.
 
@@ -44,4 +44,4 @@ En Node.js con soporte para módulos ES:
 npm test
 ```
 
-También se puede abrir `tests/scoringEngine.test.js` en un navegador compatible desde un servidor HTTP; el archivo informa los resultados en consola. Ver `tests/README.md` y `tests/QA_CHECKLIST.md`.
+Las pruebas automatizadas se ejecutan con Node.js; las verificaciones manuales de UI y despliegue están en `tests/QA_CHECKLIST.md`. Consulta `tests/README.md` y `tests/PLAN_DE_PRUEBAS.md`.

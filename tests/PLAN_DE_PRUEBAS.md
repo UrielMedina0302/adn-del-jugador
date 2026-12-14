@@ -1,5 +1,7 @@
 # Plan de pruebas — ADN del Jugador
 
+La cobertura de requisitos funcionales (RF) y no funcionales (RNF) se mantiene en `docs/REQUISITOS.md`.
+
 ## 1. Objetivo
 
 Verificar que el cálculo de resultados sea correcto y determinista, que el servicio mock permita completar el flujo sin backend y que la experiencia funcione con teclado, lectores de pantalla y tamaños de pantalla habituales. Las pruebas del cliente no sustituyen la validación del backend.
