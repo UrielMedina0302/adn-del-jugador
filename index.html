@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131f">
+    <meta name="description" content="Descubre tu ADN de jugador con un test interactivo de 18 preguntas.">
+    <title>ADN del Jugador | Grupo Codex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="ADN del Jugador, inicio">
+          <span class="brand-mark" aria-hidden="true">ADN</span>
+          <span class="brand-name">GRUPO <strong>CODEX</strong></span>
+        </a>
+        <span class="header-note"><span class="status-dot"></span> TEST DE PERSONALIDAD GAMER</span>
+      </header>
+
+      <main id="app" class="app-main" tabindex="-1">
+        <section class="intro-panel" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> ¿QUÉ TE MUEVE A JUGAR?</p>
+            <h1 id="page-title">Descubre tu<br><span class="text-gradient">ADN de jugador</span></h1>
+            <p class="intro-description">Cada partida dice algo de ti. Responde con honestidad y descubre el arquetipo que guía tu forma de jugar.</p>
+            <div class="test-meta" aria-label="Detalles del test">
+              <span><span aria-hidden="true">◷</span> 4 minutos</span>
+              <span><span aria-hidden="true">◇</span> 18 preguntas</span>
+              <span><span aria-hidden="true">✦</span> 6 arquetipos</span>
+            </div>
+            <button id="start-button" class="button button-primary" type="button">
+              Descubrir mi ADN <span aria-hidden="true">↗</span>
+            </button>
+            <p class="privacy-note"><span aria-hidden="true">◈</span> Tus respuestas no se guardan ni comparten.</p>
+          </div>
+          <div class="intro-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+            <div class="core-emblem"><span>ADN</span><i>✦</i></div>
+            <span class="orbit-label label-explorer">EXPLORADOR</span>
+            <span class="orbit-label label-thinker">PENSADOR</span>
+            <span class="orbit-label label-winner">TRIUNFADOR</span>
+            <span class="orbit-label label-social">SOCIALIZADOR</span>
+            <span class="orbit-label label-giver">FILÁNTROPO</span>
+            <span class="orbit-label label-rebel">REVOLUCIONARIO</span>
+            <span class="art-spark spark-one">✦</span>
+            <span class="art-spark spark-two">+</span>
+          </div>
+        </section>
+        <p id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        <section id="quiz-view" class="quiz-view" aria-label="Test ADN del Jugador" hidden></section>
+        <section id="result-view" class="result-view" aria-label="Tu resultado" hidden></section>
+      </main>
+      <footer class="site-footer">
+        <span>HECHO PARA QUIENES JUEGAN A SU MANERA</span>
+        <span>GRUPO CODEX <span aria-hidden="true">·</span> ADN DEL JUGADOR</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 28px rgba(163, 138, 255, 0.22); }
+  50% { box-shadow: 0 0 54px rgba(163, 138, 255, 0.42); }
+}
+
+.intro-copy,
+.intro-art,
+.quiz-card,
+.result-card {
+  animation: rise-in 550ms ease both;
+}
+
+.orbit-one { animation: orbit-spin 44s linear infinite; }
+.orbit-two { animation: orbit-spin-reverse 34s linear infinite; }
+.orbit-three { animation: orbit-spin 26s linear infinite; }
+.core-emblem { animation: pulse-glow 4s ease-in-out infinite; }
+.progress-fill { transition: width 350ms ease; }
+.answer-option { transition: border-color 180ms ease, background 180ms ease, transform 180ms ease; }
+.button { transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
