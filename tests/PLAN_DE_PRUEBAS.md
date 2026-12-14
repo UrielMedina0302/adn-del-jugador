@@ -67,6 +67,32 @@ node tests/apiService.test.js
 
 Revisar el código de salida del proceso: debe ser cero. Cada caso aprobado aparece con `✓`; una aserción fallida produce `✗` y detiene la ejecución con error.
 
+### Herramientas utilizadas
+
+- **Node.js v26.13.0** ejecuta las suites y `node --check` valida la sintaxis de JavaScript.
+- **npm v12.2.2** ejecuta ambas suites mediante `npm test`.
+- **Harness propio de Node.js**, con aserciones pequeñas dentro de los archivos de prueba; no se usa un framework ni dependencias de testing externas.
+- **Git `diff --check`** detecta errores de whitespace en los cambios.
+- Las pruebas de navegador y Netlify Preview están definidas como pasos manuales; no se ejecutaron en esta medición.
+
+### Métricas de referencia
+
+Medición local de referencia del 2026-12-14, sobre el commit `82276b1`:
+
+| Métrica | Resultado observado | Criterio / interpretación |
+|---|---:|---|
+| Casos automatizados | 11 (7 unitarios + 4 de servicio mock) | Deben ejecutarse todos |
+| Casos aprobados | 11/11 (100 %) | Criterio de salida: 100 % |
+| Tiempo de `npm test` | 956 ms | Referencia local; registrar y revisar cambios significativos, no es SLA |
+| Archivos JavaScript comprobados con `node --check` | 6/6 | Criterio de salida: sin errores de sintaxis |
+| Dependencias externas de prueba | 0 | Mantener el conjunto ejecutable sin instalaciones adicionales |
+| Herramientas de referencia | Node.js v26.13.0; npm 12.2.2 | Registrar versiones con cada medición |
+| Pruebas UI manuales | Pendientes | No se incluyen en el 100 % automatizado |
+| Pruebas contra API real | Pendientes | No hay backend conectado/configurado |
+| Cobertura de líneas/rama | No medida | El porcentaje de tests aprobados no equivale a cobertura de código |
+
+Para registrar nuevas ejecuciones, anotar fecha, commit, versiones de Node/npm, total y fallos, duración y resultado manual por viewport. Mantener como gates 100 % de pruebas automáticas aprobadas, cero errores de sintaxis y cero defectos críticos abiertos; no reportar métricas manuales como aprobadas hasta ejecutar el checklist.
+
 ## 6. Pruebas manuales
 
 1. Levantar un servidor estático local y abrir la aplicación en navegador moderno.
