@@ -26,6 +26,8 @@ Abre `http://localhost:8000`. También puedes publicar directamente la carpeta e
 
 Consulta los README de cada carpeta para convenciones y flujos locales.
 
+La evaluación de seguridad, CSP recomendada y controles para la futura API están en [`security/README.md`](./security/README.md).
+
 ## Flujo de trabajo sugerido
 
 Se recomienda Git Flow: `main` para producción, `develop` para integración y ramas `feature/*`, `release/*` y `hotfix/*`. Crea ramas desde `develop`, ejecuta las pruebas y abre un PR hacia `develop`; los releases se integran en `main`. Este directorio se entrega sin remoto Git configurado: añade el remoto de tu equipo antes de publicar ramas.
