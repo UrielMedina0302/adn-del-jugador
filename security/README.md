@@ -16,6 +16,8 @@ Esta guía es una revisión de diseño y configuración, no una prueba de penetr
 
 El cliente no contiene credenciales privadas. El contrato de API indica que el servidor debe validar entradas y no confiar en puntuaciones calculadas por el navegador. El fallback mock no sustituye una API real ni crea un ranking compartido.
 
+La interfaz crea sus elementos con APIs del DOM e inserta el contenido variable mediante `textContent`; no usa `innerHTML` ni otros sinks que interpreten cadenas como marcado. Mantener este patrón al agregar preguntas, resultados o datos provenientes de la API ayuda a reducir el riesgo de XSS basado en DOM.
+
 ## Recomendaciones por prioridad
 
 ### Antes de publicar
