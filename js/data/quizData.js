@@ -58,6 +58,8 @@ export const ARCHETYPES = Object.freeze([
   }
 ]);
 
+export const HYBRID_IMAGE = "./assets/images/characters/hibrido.jpg";
+
 export const LEVELS = Object.freeze([
   { id: "latente", label: "Esencia latente", min: 0, max: 39 },
   { id: "emergente", label: "En pleno desarrollo", min: 40, max: 69 },
