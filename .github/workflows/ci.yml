@@ -23,6 +23,8 @@ jobs:
   validate:
     name: validate
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -59,3 +61,55 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
         run: git diff --check "$BEFORE_SHA...$AFTER_SHA"
+
+  promote:
+    name: Open release PR
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Open or update develop-to-main PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: developRef } = await github.rest.git.getRef({
+              owner,
+              repo,
+              ref: "heads/develop",
+            });
+            if (developRef.object.sha !== context.sha) {
+              core.info("develop advanced after this validation run; waiting for CI on the latest commit.");
+              return;
+            }
+
+            const { data: openPullRequests } = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: "open",
+              base: "main",
+              head: `${owner}:develop`,
+            });
+
+            let pullRequest = openPullRequests[0];
+            if (!pullRequest) {
+              const { data } = await github.rest.pulls.create({
+                owner,
+                repo,
+                head: "develop",
+                base: "main",
+                title: "chore(release): promote develop to main",
+                body: [
+                  "This pull request was opened automatically after CI passed on `develop`.",
+                  "",
+                  "GitHub will merge it when the required checks and branch protection rules pass.",
+                ].join("\n"),
+              });
+              pullRequest = data;
+              core.info(`Opened release PR #${pullRequest.number}.`);
+            } else {
+              core.info(`Found existing release PR #${pullRequest.number}.`);
+            }
