@@ -1,6 +1,8 @@
+const IS_BROWSER = typeof globalThis.window !== "undefined";
+
 export const API_CONFIG = Object.freeze({
-  mode: "mock",
-  baseUrl: "",
+  mode: IS_BROWSER ? "api" : "mock",
+  baseUrl: IS_BROWSER ? "https://game-rec-u2.vercel.app" : "",
   timeoutMs: 8000,
   allowMockFallback: true
 });
