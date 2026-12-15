@@ -63,15 +63,15 @@ jobs:
         run: git diff --check "$BEFORE_SHA...$AFTER_SHA"
 
   promote:
-    name: Open release PR and enable auto-merge
+    name: Open release PR
     needs: validate
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       pull-requests: write
     steps:
-      - name: Open or update develop-to-main PR and enable auto-merge
+      - name: Open or update develop-to-main PR
         uses: actions/github-script@v7
         with:
           script: |
@@ -112,56 +112,4 @@ jobs:
               core.info(`Opened release PR #${pullRequest.number}.`);
             } else {
               core.info(`Found existing release PR #${pullRequest.number}.`);
-            }
-
-            let mergeableState = "unknown";
-            for (let attempt = 0; attempt < 12; attempt += 1) {
-              const { data: latestPullRequest } = await github.rest.pulls.get({
-                owner,
-                repo,
-                pull_number: pullRequest.number,
-              });
-              mergeableState = latestPullRequest.mergeable_state;
-              if (mergeableState === "clean") {
-                break;
-              }
-              core.info(`Waiting for PR #${pullRequest.number} to become mergeable (state: ${mergeableState}).`);
-              if (attempt < 11) {
-                await new Promise((resolve) => setTimeout(resolve, 5000));
-              }
-            }
-            if (mergeableState !== "clean") {
-              throw new Error(`PR #${pullRequest.number} is not mergeable (state: ${mergeableState}); auto-merge was not enabled.`);
-            }
-
-            const { node: pullRequestNode } = await github.graphql(
-              `query PullRequestAutoMerge($id: ID!) {
-                node(id: $id) {
-                  ... on PullRequest {
-                    autoMergeRequest {
-                      enabledAt
-                    }
-                  }
-                }
-              }`,
-              { id: pullRequest.node_id }
-            );
-
-            if (!pullRequestNode.autoMergeRequest) {
-              await github.graphql(
-                `mutation EnableAutoMerge($pullRequestId: ID!) {
-                  enablePullRequestAutoMerge(input: {
-                    pullRequestId: $pullRequestId,
-                    mergeMethod: MERGE
-                  }) {
-                    pullRequest {
-                      number
-                    }
-                  }
-                }`,
-                { pullRequestId: pullRequest.node_id }
-              );
-              core.info(`Auto-merge enabled for PR #${pullRequest.number}.`);
-            } else {
-              core.info(`Auto-merge is already enabled for PR #${pullRequest.number}.`);
             }
