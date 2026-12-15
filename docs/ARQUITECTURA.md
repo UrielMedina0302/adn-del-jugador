@@ -1,5 +1,7 @@
 # Arquitectura
 
+Los requisitos funcionales y no funcionales que guían esta arquitectura están en [`REQUISITOS.md`](./REQUISITOS.md).
+
 ## Responsabilidades
 
 ```text
