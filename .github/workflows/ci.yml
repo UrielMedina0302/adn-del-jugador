@@ -114,6 +114,26 @@ jobs:
               core.info(`Found existing release PR #${pullRequest.number}.`);
             }
 
+            let mergeableState = "unknown";
+            for (let attempt = 0; attempt < 12; attempt += 1) {
+              const { data: latestPullRequest } = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: pullRequest.number,
+              });
+              mergeableState = latestPullRequest.mergeable_state;
+              if (mergeableState === "clean") {
+                break;
+              }
+              core.info(`Waiting for PR #${pullRequest.number} to become mergeable (state: ${mergeableState}).`);
+              if (attempt < 11) {
+                await new Promise((resolve) => setTimeout(resolve, 5000));
+              }
+            }
+            if (mergeableState !== "clean") {
+              throw new Error(`PR #${pullRequest.number} is not mergeable (state: ${mergeableState}); auto-merge was not enabled.`);
+            }
+
             const { node: pullRequestNode } = await github.graphql(
               `query PullRequestAutoMerge($id: ID!) {
                 node(id: $id) {

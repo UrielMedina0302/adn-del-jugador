@@ -12,7 +12,7 @@ El job requerido se llama **`validate`** y corre en `ubuntu-latest` con Node.js 
 4. Ejecuta `git diff --check` sobre los cambios del PR o del push (cuando existe commit base).
 5. Si el destino es `main`, exige que la rama origen del PR sea `develop`.
 
-Se dispara con PRs hacia `develop` o `main`, pushes a `develop`, `main` y `feature/**`, y también permite ejecución manual desde Actions. El job `promote` solo corre después de que `validate` pase en un push a `develop`; no se ejecuta en PRs de features ni en ejecuciones manuales. `validate` conserva únicamente `contents: read`; `promote` usa un `GITHUB_TOKEN` limitado a `contents: write` y `pull-requests: write` para crear el PR y activar auto-merge mediante la API de GitHub. No requiere secretos propios.
+Se dispara con PRs hacia `develop` o `main`, pushes a `develop`, `main` y `feature/**`, y también permite ejecución manual desde Actions. El job `promote` solo corre después de que `validate` pase en un push a `develop`; no se ejecuta en PRs de features ni en ejecuciones manuales. Espera a que el PR `develop` → `main` esté mergeable antes de activar auto-merge. `validate` conserva únicamente `contents: read`; `promote` usa un `GITHUB_TOKEN` limitado a `contents: write` y `pull-requests: write` para crear el PR y activar auto-merge mediante la API de GitHub. No requiere secretos propios.
 
 ## Ruta para integrar un cambio
 
