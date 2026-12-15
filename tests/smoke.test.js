@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { ARCHETYPES, HYBRID_IMAGE } from "../js/data/quizData.js";
 
 const servedFiles = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
@@ -11,6 +12,16 @@ const servedFiles = new Map([
   ["/js/core/scoringEngine.js", ["js/core/scoringEngine.js", "text/javascript; charset=utf-8"]],
   ["/js/services/apiService.js", ["js/services/apiService.js", "text/javascript; charset=utf-8"]]
 ]);
+
+const characterImages = [
+  ...ARCHETYPES,
+  { name: "ADN híbrido", image: HYBRID_IMAGE }
+].map(({ name, image }) => {
+  const path = new URL(image, "http://localhost").pathname;
+  const file = image.replace(/^\.\//, "");
+  servedFiles.set(path, [file, "image/jpeg"]);
+  return { name, path };
+});
 
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, "http://localhost").pathname;
@@ -58,12 +69,15 @@ async function runSmokeTests() {
       const response = await fetchPath(path);
       assert(response.status === 200, `${path} debe responder 200.`);
       assert(response.headers.get("content-type").startsWith(contentType.split(";")[0]), `${path} debe tener MIME correcto.`);
-      assert((await response.text()).length > 0, `${path} no debe estar vacío.`);
+      const body = contentType.startsWith("image/")
+        ? await response.arrayBuffer()
+        : await response.text();
+      assert((typeof body === "string" ? body.length : body.byteLength) > 0, `${path} no debe estar vacío.`);
     }
 
     const missing = await fetchPath("/missing.js");
     assert(missing.status === 404, "Una ruta inexistente debe responder 404.");
-    console.log(`✓ smoke HTTP local: entrada, ${servedFiles.size - 1} recursos y ruta inexistente`);
+    console.log(`✓ smoke HTTP local: entrada, ${servedFiles.size - 1} recursos (incluidas ${characterImages.length} imágenes) y ruta inexistente`);
   } finally {
     await new Promise((resolve, reject) => {
       server.close((error) => error ? reject(error) : resolve());

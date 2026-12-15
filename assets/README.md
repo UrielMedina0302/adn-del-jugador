@@ -2,7 +2,7 @@
 
 Las imágenes de personajes se cargan desde `assets/images/characters/`. Mantén los nombres en minúsculas y sin espacios:
 
-`explorador.jpg`, `pensador.jpg`, `triunfador.jpg`, `socializador.jpg`, `filantropo.jpg`, `revolucionario.jpg`.
+`explorador.jpg`, `pensador.jpg`, `triunfador.jpg`, `socializador.jpg`, `filantropo.jpg`, `revolucionario.jpg` y `hibrido.jpg` (para resultados empatados).
 
 ## Guía de exportación
 
