@@ -12,7 +12,7 @@ El job requerido se llama **`validate`** y corre en `ubuntu-latest` con Node.js 
 4. Ejecuta `git diff --check` sobre los cambios del PR o del push (cuando existe commit base).
 5. Si el destino es `main`, exige que la rama origen del PR sea `develop`.
 
-Se dispara con PRs hacia `develop` o `main`, pushes a `develop`, `main` y `feature/**`, y también permite ejecución manual desde Actions. El job `promote` solo corre después de que `validate` pase en un push a `develop`; no se ejecuta en PRs de features ni en ejecuciones manuales. Usa un `GITHUB_TOKEN` limitado al permiso `pull-requests: write`; no requiere secretos propios.
+Se dispara con PRs hacia `develop` o `main`, pushes a `develop`, `main` y `feature/**`, y también permite ejecución manual desde Actions. El job `promote` solo corre después de que `validate` pase en un push a `develop`; no se ejecuta en PRs de features ni en ejecuciones manuales. `validate` conserva únicamente `contents: read`; `promote` usa un `GITHUB_TOKEN` limitado a `contents: write` y `pull-requests: write` para crear el PR y activar auto-merge mediante la API de GitHub. No requiere secretos propios.
 
 ## Ruta para integrar un cambio
 
@@ -34,7 +34,7 @@ Se configuraron reglas de protección para `develop` y `main` en **Settings → 
 - No se exige aprobación adicional, para que el flujo funcione con una sola persona mantenedora.
 - El workflow exige además que los PRs hacia `main` provengan de `develop`.
 - En **Settings → General → Pull Requests**, habilitar **Allow auto-merge**.
-- En **Settings → Actions → General → Workflow permissions**, habilitar **Allow GitHub Actions to create and approve pull requests**. El job solo recibe `pull-requests: write` y no envía aprobaciones.
+- En **Settings → Actions → General → Workflow permissions**, habilitar **Allow GitHub Actions to create and approve pull requests**. `validate` mantiene permisos de solo lectura; únicamente `promote` recibe los permisos de escritura mínimos para la API de PR/auto-merge y no envía aprobaciones.
 
 Las reglas de protección viven en la configuración del repositorio GitHub y no en el árbol Git. Si se recrea el repositorio, deben volver a configurarse. La rama debe tener un PR/check de GitHub Actions ejecutado para que `validate` aparezca como check seleccionable.
 
